@@ -9,8 +9,14 @@ import { getKnowledgeBase } from '../src/data/knowledge.js';
  */
 
 const DEFAULT_MODEL = 'gemini-3.5-flash';
+// Dipakai bila model utama sedang penuh/lambat. Model lite jauh lebih cepat
+// dan biasanya tetap tersedia saat model besar kena lonjakan permintaan.
+const FALLBACK_MODEL = 'gemini-3.5-flash-lite';
 const GEMINI_ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models';
 const REQUEST_TIMEOUT_MS = 25000;
+// Total dua percobaan harus tetap di bawah maxDuration Vercel (30 detik).
+const PRIMARY_ATTEMPT_MS = 15000;
+const FALLBACK_ATTEMPT_MS = 12000;
 
 const MAX_MESSAGES = 10;
 const MAX_MESSAGE_CHARS = 700;
@@ -184,8 +190,7 @@ function validate(payload, messages) {
     return { messages: cleaned };
 }
 
-async function askGemini(messages, apiKey, modelName, lang) {
-    const model = modelName?.trim() || process.env.GEMINI_MODEL?.trim() || DEFAULT_MODEL;
+async function askGemini(messages, apiKey, model, lang, timeoutMs = REQUEST_TIMEOUT_MS) {
     const url = `${GEMINI_ENDPOINT}/${encodeURIComponent(model)}:generateContent`;
     const systemPrompt = SYSTEM_PROMPTS[lang](getKnowledgeBase(lang));
 
@@ -211,7 +216,7 @@ async function askGemini(messages, apiKey, modelName, lang) {
     }
 
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
 
     try {
         const response = await fetch(url, {
@@ -266,6 +271,13 @@ async function askGemini(messages, apiKey, modelName, lang) {
     }
 }
 
+function isRetryable(error) {
+    if (!error) return false;
+    if (error.name === 'AbortError' || error.emptyReply) return true;
+
+    return [404, 429, 500, 502, 503, 504].includes(error.providerStatus);
+}
+
 export async function handleChatJson({ payload, ip = 'unknown', apiKey, model } = {}) {
     const lang = normalizeLang(payload);
     const messages = MESSAGES[lang];
@@ -284,9 +296,31 @@ export async function handleChatJson({ payload, ip = 'unknown', apiKey, model } 
         return fail(503, messages.notConfigured, 'not_configured');
     }
 
+    const primary = model?.trim() || process.env.GEMINI_MODEL?.trim() || DEFAULT_MODEL;
+    const attempts = primary === FALLBACK_MODEL ? [primary] : [primary, FALLBACK_MODEL];
+
     try {
-        const { reply } = await askGemini(parsed.messages, resolvedKey, model, lang);
-        return ok(reply);
+        for (let index = 0; index < attempts.length; index += 1) {
+            const attemptModel = attempts[index];
+            const timeout = index === 0 ? PRIMARY_ATTEMPT_MS : FALLBACK_ATTEMPT_MS;
+
+            try {
+                const { reply } = await askGemini(parsed.messages, resolvedKey, attemptModel, lang, timeout);
+                return ok(reply);
+            } catch (error) {
+                const next = attempts[index + 1];
+
+                // Kunci salah atau model ditolak permanen: jangan buang waktu
+                // mencoba model cadangan.
+                if (!next || !isRetryable(error)) throw error;
+
+                const reason = error.providerStatus || error.name || 'kosong';
+                console.error(`[assistant] ${attemptModel} gagal (${reason}), mencoba ${next}.`);
+            }
+        }
+
+        // Tidak tercapai: loop selalu return atau throw di iterasi terakhir.
+        return fail(502, messages.providerError, 'provider_error');
     } catch (error) {
         if (error.name === 'AbortError') {
             console.error('[assistant] permintaan ke Gemini melewati batas waktu.');

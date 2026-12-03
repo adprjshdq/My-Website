@@ -1,5 +1,6 @@
 import { projectFacts } from './projectsCore.js';
 import { projectFactsEn } from './projectsCore.en.js';
+import { getVideos } from './videos.js';
 
 /* Halaman Projects sengaja dibatasi agar tetap ringkas. Untuk menampilkan proyek
    lain, ubah `featured: false` di projectsCore.js / projectsCore.en.js atau
@@ -28,6 +29,14 @@ const factsByLang = {
 export function getProjects(lang) {
     const facts = factsByLang[lang] ?? projectFactsEn;
 
+    /* Video yang didaftarkan dengan `projectSlug` ikut tampil di modal studi
+       kasus proyek tersebut. */
+    const videosByProject = new Map(
+        getVideos(lang)
+            .filter((video) => video.projectSlug)
+            .map((video) => [video.projectSlug, video])
+    );
+
     return facts
         .filter((project) => project.featured !== false)
         .slice(0, MAX_PROJECTS)
@@ -35,5 +44,6 @@ export function getProjects(lang) {
             ...project,
             id: String(index + 1).padStart(2, '0'),
             image: covers[project.slug],
+            video: videosByProject.get(project.slug) ?? null,
         }));
 }

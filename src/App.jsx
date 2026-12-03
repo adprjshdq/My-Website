@@ -4,6 +4,7 @@ import Hero from './components/Hero';
 import MarqueeSkills from './components/MarqueeSkills';
 import About from './components/About';
 import Projects from './components/Projects';
+import VideoShowcase from './components/VideoShowcase';
 import Expertise from './components/Expertise';
 import Journey from './components/Journey';
 import Contact from './components/Contact';
@@ -78,6 +79,7 @@ function App() {
                             <MarqueeSkills />
                             <About />
                             <Projects />
+                            <VideoShowcase />
                             <Expertise />
                             <Journey />
                             <Contact />

@@ -57,78 +57,25 @@ export default function Contact() {
 
     return (
         <footer id="contact" className="bg-night text-night-fg pt-16 md:pt-24 pb-12 px-6 md:px-16 border-t border-night-line">
-            <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 mb-20">
-
-                {/* Kolom Kiri: Informasi Kontak & Sosial Media */}
-                <div data-reveal className="flex flex-col justify-between space-y-10">
-                    <div>
-                        <span className="text-xs font-mono tracking-widest text-night-muted uppercase">
-                            {t.contact.kicker}
+            <div className="max-w-7xl mx-auto mb-16">
+                {/* Header Centered (seragam dengan section lain) */}
+                <div data-reveal className="text-center max-w-2xl mx-auto mb-12 md:mb-14">
+                    <span className="text-xs font-mono tracking-widest text-night-muted uppercase">
+                        {t.contact.kicker}
+                    </span>
+                    <h2 className="text-3xl md:text-5xl font-extrabold uppercase tracking-tight mt-2">
+                        {t.contact.titleLine1}{' '}
+                        <span className="text-accent-text">
+                            {t.contact.titleLine2}
                         </span>
-                        <h2 className="text-4xl md:text-5xl font-extrabold uppercase tracking-tight mt-3 mb-6">
-                            {t.contact.titleLine1} <span className='block text-accent-text text-4xl md:text-5xl font-extrabold uppercase tracking-tight mt-3 mb-6'>{t.contact.titleLine2}</span>
-                        </h2>
-                        <p className="text-night-muted text-base font-light max-w-md leading-relaxed">
-                            {t.contact.intro}
-                        </p>
-                    </div>
-
-                    <div className="space-y-6">
-                        <div>
-                            <span className="text-xs font-mono text-night-muted uppercase block mb-1">{t.contact.emailLabel}</span>
-                            <a
-                                href="mailto:shidqiadipraja@gmail.com"
-                                className={`${LINK_CLASS} text-xl md:text-2xl font-semibold underline underline-offset-4`}
-                            >
-                                shidqiadipraja@gmail.com
-                            </a>
-                        </div>
-
-                        <div>
-                            <span className="text-xs font-mono text-night-muted uppercase block mb-1">{t.contact.locationLabel}</span>
-                            <p className="text-lg font-light text-night-muted">
-                                {t.contact.locationValue}
-                            </p>
-                        </div>
-
-                        {/* Daftar Tautan Sosial Media */}
-                        <div className="pt-4 flex flex-wrap gap-6 font-mono text-xs">
-                            <a
-                                href="https://github.com/adprjshdq/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className={`${LINK_CLASS} tracking-wider uppercase`}
-                            >
-                                GitHub ↗
-                            </a>
-                            <a
-                                href="https://www.linkedin.com/in/adiprajashdq/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className={`${LINK_CLASS} tracking-wider uppercase`}
-                            >
-                                LinkedIn ↗
-                            </a>
-                            <a
-                                href="https://www.instagram.com/__adprrjj/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className={`${LINK_CLASS} tracking-wider uppercase`}
-                            >
-                                Instagram ↗
-                            </a>
-                            <a
-                                href="/cv/"
-                                className={`${LINK_CLASS} tracking-wider uppercase`}
-                            >
-                                {t.contact.cvLink}
-                            </a>
-                        </div>
-                    </div>
+                    </h2>
+                    <p className="text-night-muted text-sm md:text-base font-light mt-3 leading-relaxed">
+                        {t.contact.intro}
+                    </p>
                 </div>
 
-                {/* Kolom Kanan: Form Kirim Pesan */}
-                <div data-reveal style={{ '--reveal-delay': '120ms' }} className="bg-white/5 p-8 rounded-2xl border border-white/10">
+                {/* Form Kirim Pesan (di tengah) */}
+                <div data-reveal style={{ '--reveal-delay': '100ms' }} className="max-w-2xl mx-auto bg-white/5 p-6 md:p-8 rounded-2xl border border-white/10">
                     <form onSubmit={onSubmit} aria-busy={sending} className="space-y-5">
                         <div>
                             <label htmlFor="contact-name" className="block text-xs font-mono text-night-muted uppercase mb-2">
@@ -212,6 +159,50 @@ export default function Contact() {
                     </form>
                 </div>
 
+                {/* Lokasi & Tautan Sosial Media (terpusat di bawah form) */}
+                <div data-reveal style={{ '--reveal-delay': '160ms' }} className="max-w-2xl mx-auto mt-10 text-center space-y-5">
+                    <div>
+                        <span className="text-xs font-mono text-night-muted uppercase block mb-1">
+                            {t.contact.locationLabel}
+                        </span>
+                        <p className="text-sm md:text-base font-light text-night-muted">
+                            {t.contact.locationValue}
+                        </p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-center gap-6 font-mono text-xs">
+                        <a
+                            href="https://github.com/adprjshdq/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={`${LINK_CLASS} tracking-wider uppercase`}
+                        >
+                            GitHub ↗
+                        </a>
+                        <a
+                            href="https://www.linkedin.com/in/adiprajashdq/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={`${LINK_CLASS} tracking-wider uppercase`}
+                        >
+                            LinkedIn ↗
+                        </a>
+                        <a
+                            href="https://www.instagram.com/__adprrjj/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={`${LINK_CLASS} tracking-wider uppercase`}
+                        >
+                            Instagram ↗
+                        </a>
+                        <a
+                            href="/cv/"
+                            className={`${LINK_CLASS} tracking-wider uppercase`}
+                        >
+                            {t.contact.cvLink}
+                        </a>
+                    </div>
+                </div>
             </div>
 
             {/* Hak Cipta / Copyright Bawah */}

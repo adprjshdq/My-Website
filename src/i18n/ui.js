@@ -9,6 +9,7 @@ export const DEFAULT_LANG = 'en';
 export const ui = {
     id: {
         nav: {
+            home: 'BERANDA',
             about: 'TENTANG SAYA',
             projects: 'PROYEK',
             expertise: 'KEAHLIAN',
@@ -131,6 +132,26 @@ export const ui = {
             emptyBody:
                 'Coba kata kunci lain, atau kembali ke semua kategori untuk melihat seluruh proyek.',
             reset: 'Reset pencarian',
+            viewProject: 'Lihat Proyek',
+            prevProject: 'Proyek sebelumnya',
+            nextProject: 'Proyek berikutnya',
+        },
+
+        videos: {
+            kicker: '// VIDEO KARYA',
+            titleLine1: 'Karya dalam',
+            titleLine2: 'gerak.',
+            intro:
+                'Rekaman pendek yang memperlihatkan karya secara bergerak: demo fitur dan potongan proses yang tidak terlihat dari tangkapan layar.',
+            play: 'Putar video',
+            playAria: (title) => `Putar video ${title}`,
+            featured: 'Video utama',
+            durationLabel: 'Durasi',
+            formatLabel: 'Format',
+            formatVertical: 'Vertikal 9:16',
+            formatLandscape: 'Lanskap 16:9',
+            more: 'Video lainnya',
+            hint: 'Video diputar langsung di halaman ini — tidak ada data yang dikirim ke platform pihak ketiga.',
         },
 
         caseStudy: {
@@ -141,6 +162,7 @@ export const ui = {
             stack: 'Stack',
             features: 'Fitur utama',
             live: 'Demo',
+            video: 'Video demo',
         },
 
         journey: {
@@ -148,6 +170,8 @@ export const ui = {
             titleLine1: 'Perjalanan',
             titleLine2: 'sejauh ini.',
             intro: 'Pendidikan formal dan praktik yang saya tekuni untuk sampai di titik ini.',
+            learnMore: 'Selengkapnya',
+            showLess: 'Tutup',
         },
 
         contact: {
@@ -243,6 +267,7 @@ export const ui = {
 
     en: {
         nav: {
+            home: 'HOME',
             about: 'ABOUT ME',
             projects: 'PROJECTS',
             expertise: 'SKILLS',
@@ -365,6 +390,26 @@ export const ui = {
             emptyBody:
                 'Try another keyword, or go back to all categories to see every project.',
             reset: 'Reset search',
+            viewProject: 'View Project',
+            prevProject: 'Previous project',
+            nextProject: 'Next project',
+        },
+
+        videos: {
+            kicker: '// WORK IN MOTION',
+            titleLine1: 'Work in',
+            titleLine2: 'motion.',
+            intro:
+                'Short recordings that show the work in motion: feature demos and process cuts that a screenshot cannot capture.',
+            play: 'Play video',
+            playAria: (title) => `Play video ${title}`,
+            featured: 'Featured video',
+            durationLabel: 'Duration',
+            formatLabel: 'Format',
+            formatVertical: 'Vertical 9:16',
+            formatLandscape: 'Landscape 16:9',
+            more: 'More videos',
+            hint: 'The video plays directly on this page — no data is sent to any third-party platform.',
         },
 
         caseStudy: {
@@ -375,6 +420,7 @@ export const ui = {
             stack: 'Stack',
             features: 'Key features',
             live: 'Live demo',
+            video: 'Video demo',
         },
 
         journey: {
@@ -382,6 +428,8 @@ export const ui = {
             titleLine1: 'Journey',
             titleLine2: 'so far.',
             intro: 'Formal education and practice I have pursued to reach this point.',
+            learnMore: 'Learn More',
+            showLess: 'Show Less',
         },
 
         contact: {

@@ -28,7 +28,7 @@ const copy = {
         journey: '# PERJALANAN',
         aboutSite: '# TENTANG WEBSITE INI',
         aboutLines: (email) => [
-            '- Bagian halaman: About (#about), Selected Work (#projects), Technical Skills (#expertise), Journey (#journey), dan Contact (#contact).',
+            '- Bagian halaman: About (#about), Selected Work (#projects), Video (#videos), Technical Skills (#expertise), Journey (#journey), dan Contact (#contact).',
             '- Halaman CV: /cv/. Berkas PDF: /cv/Adipraja-Shidqi-CV.pdf.',
             '- Dibangun dengan React, Tailwind CSS, dan Vite; dideploy di Vercel.',
             `- Form kontak mengirim pesan lewat Web3Forms. Email langsung: ${email}.`,
@@ -69,7 +69,7 @@ const copy = {
         journey: '# JOURNEY',
         aboutSite: '# ABOUT THIS WEBSITE',
         aboutLines: (email) => [
-            '- Page sections: About (#about), Selected Work (#projects), Technical Skills (#expertise), Journey (#journey), and Contact (#contact).',
+            '- Page sections: About (#about), Selected Work (#projects), Video (#videos), Technical Skills (#expertise), Journey (#journey), and Contact (#contact).',
             '- CV page: /cv/. PDF file: /cv/Adipraja-Shidqi-CV-EN.pdf.',
             '- Built with React, Tailwind CSS, and Vite; deployed on Vercel.',
             `- The contact form sends messages via Web3Forms. Direct email: ${email}.`,

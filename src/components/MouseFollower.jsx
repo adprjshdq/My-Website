@@ -4,9 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 const INTERACTIVE_SELECTOR = 'a, button, [role="button"], input, textarea, select, summary, label[for]';
 
 /**
- * Mouse follower dekoratif: glow lime yang mengikuti dengan lag dan ring tipis
- * yang bergerak lebih cepat. Kursor native tetap dipakai supaya input teks dan
- * pemilihan teks tidak terganggu.
+ * Mouse follower dekoratif untuk desktop (pointer: fine),
+ * dan touch tap-glow ringan untuk perangkat sentuh (pointer: coarse).
  */
 export default function MouseFollower({ enabled = true }) {
     const glowRef = useRef(null);
@@ -15,15 +14,40 @@ export default function MouseFollower({ enabled = true }) {
     const [visible, setVisible] = useState(false);
     const [active, setActive] = useState(false);
     const [pressed, setPressed] = useState(false);
+    const [ripples, setRipples] = useState([]);
 
     useEffect(() => {
         if (!enabled || typeof window === 'undefined') return undefined;
 
-        // Hanya untuk perangkat dengan pointer presisi (mouse/trackpad).
-        if (!window.matchMedia?.('(pointer: fine)').matches) return undefined;
-
-        // Hormati preferensi "kurangi gerakan": tidak ada follower sama sekali.
+        // Hormati preferensi "kurangi gerakan": tidak ada follower / tap-glow sama sekali.
         if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined;
+
+        const isFinePointer = window.matchMedia?.('(pointer: fine)').matches;
+
+        // Mode Sentuh (Mobile / Tablet): efek tap-glow lime singkat saat layar disentuh.
+        if (!isFinePointer) {
+            const timers = new Set();
+
+            const handleTouchDown = (event) => {
+                if (event.pointerType && event.pointerType !== 'touch') return;
+                const id = `${Date.now()}-${Math.random()}`;
+                const nextRipple = { id, x: event.clientX, y: event.clientY };
+
+                setRipples((prev) => [...prev.slice(-2), nextRipple]);
+
+                const timer = window.setTimeout(() => {
+                    setRipples((prev) => prev.filter((item) => item.id !== id));
+                    timers.delete(timer);
+                }, 480);
+                timers.add(timer);
+            };
+
+            window.addEventListener('pointerdown', handleTouchDown, { passive: true });
+            return () => {
+                window.removeEventListener('pointerdown', handleTouchDown);
+                timers.forEach((timer) => window.clearTimeout(timer));
+            };
+        }
 
         const glow = glowRef.current;
         const ring = ringRef.current;
@@ -104,27 +128,40 @@ export default function MouseFollower({ enabled = true }) {
     const ringScale = pressed ? 'scale-75' : active ? 'scale-150' : 'scale-100';
 
     return (
-        <div
-            aria-hidden="true"
-            data-mouse-follower
-            className={`pointer-events-none fixed inset-0 z-[90] overflow-hidden transition-opacity duration-300 ${visible && enabled ? 'opacity-100' : 'opacity-0'
-                }`}
-        >
-            {/* Glow lime: mengikuti paling lambat, memberi kesan jejak. */}
+        <>
+            {/* Desktop pointer follower */}
             <div
-                ref={glowRef}
-                className="absolute left-0 top-0 h-64 w-64 rounded-full bg-accent/20 blur-3xl will-change-transform"
-            />
-
-            {/* Ring: mengikuti lebih cepat dan membesar di atas elemen interaktif. */}
-            <div ref={ringRef} className="absolute left-0 top-0 will-change-transform">
+                aria-hidden="true"
+                data-mouse-follower
+                className={`pointer-events-none fixed inset-0 z-[90] overflow-hidden transition-opacity duration-300 ${visible && enabled ? 'opacity-100' : 'opacity-0'
+                    }`}
+            >
                 <div
-                    className={`h-9 w-9 rounded-full border transition-[transform,background-color,border-color] duration-300 ease-out ${ringScale} ${active
-                        ? 'border-accent bg-accent/20'
-                        : 'border-accent/70'
-                        }`}
+                    ref={glowRef}
+                    className="absolute left-0 top-0 h-64 w-64 rounded-full bg-accent/20 blur-3xl will-change-transform"
                 />
+                <div ref={ringRef} className="absolute left-0 top-0 will-change-transform">
+                    <div
+                        className={`h-9 w-9 rounded-full border transition-[transform,background-color,border-color] duration-300 ease-out ${ringScale} ${active
+                            ? 'border-accent bg-accent/20'
+                            : 'border-accent/70'
+                            }`}
+                    />
+                </div>
             </div>
-        </div>
+
+            {/* Mobile touch tap-glow */}
+            {enabled && ripples.length > 0 && (
+                <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[90] overflow-hidden">
+                    {ripples.map((ripple) => (
+                        <span
+                            key={ripple.id}
+                            style={{ left: ripple.x, top: ripple.y }}
+                            className="fixed h-24 w-24 rounded-full bg-accent/35 blur-xl animate-[tapRipple_450ms_ease-out_forwards]"
+                        />
+                    ))}
+                </div>
+            )}
+        </>
     );
 }

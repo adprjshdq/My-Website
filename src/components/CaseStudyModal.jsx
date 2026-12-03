@@ -1,5 +1,7 @@
 import { useEffect, useId, useRef } from 'react';
 import { createPortal } from 'react-dom';
+import VideoPlayer from './VideoPlayer';
+import { formatDuration } from '../data/videos';
 import { useLang } from '../i18n/useLang.js';
 
 export default function CaseStudyModal({ project, onClose, returnFocusRef }) {
@@ -126,6 +128,24 @@ export default function CaseStudyModal({ project, onClose, returnFocusRef }) {
                 </div>
 
                 <div className="overflow-y-auto overscroll-contain px-5 pb-8 md:px-8">
+                    {project.video && (
+                        <div className="mt-5">
+                            <h3 className="mb-2 font-mono text-[11px] uppercase tracking-widest text-fg-subtle">
+                                // {t.caseStudy.video}
+                            </h3>
+                            <VideoPlayer
+                                src={project.video.src}
+                                poster={project.video.poster ?? project.image}
+                                title={project.video.title}
+                                ratio={project.video.ratio}
+                                playLabel={t.videos.play}
+                                playAria={t.videos.playAria(project.video.title)}
+                                duration={formatDuration(project.video.duration)}
+                                className={project.video.ratio === 'portrait' ? 'mx-auto max-w-[16rem]' : ''}
+                            />
+                        </div>
+                    )}
+
                     {project.image ? (
                         <img
                             src={project.image}

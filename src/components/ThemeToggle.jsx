@@ -3,12 +3,17 @@ import { useLang } from '../i18n/useLang.js';
 
 /* Switch dua mode. aria-checked menyatakan apakah mode gelap aktif; title
    menjelaskan aksi berikutnya saat kursor diarahkan ke tombol. */
-export default function ThemeToggle({ className = '' }) {
+export default function ThemeToggle({ className = '', variant = 'default' }) {
     const { theme, toggleTheme } = useTheme();
     const { t } = useLang();
 
     const isDark = theme === 'dark';
     const label = isDark ? t.theme.toLight : t.theme.toDark;
+
+    const baseStyle =
+        variant === 'pill'
+            ? 'border-night-line bg-night text-night-fg shadow-sm hover:border-accent hover:text-accent-text'
+            : 'border-fg/15 text-fg hover:bg-fg hover:text-canvas';
 
     return (
         <button
@@ -18,7 +23,7 @@ export default function ThemeToggle({ className = '' }) {
             aria-label={t.theme.label}
             aria-checked={isDark}
             title={label}
-            className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-fg/15 text-fg transition-colors hover:bg-fg hover:text-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg/40 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas ${className}`}
+            className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg/40 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas ${baseStyle} ${className}`}
         >
             {isDark ? (
                 <svg

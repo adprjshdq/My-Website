@@ -119,7 +119,7 @@ export default function MobileMenu({ id, open, onClose, items, active, returnFoc
 
     return (
         <div
-            className={`fixed inset-0 z-[60] md:hidden ${open ? 'pointer-events-auto' : 'pointer-events-none'}`}
+            className={`fixed inset-0 z-[60] lg:hidden ${open ? 'pointer-events-auto' : 'pointer-events-none'}`}
             inert={!open}
         >
             {/* Latar gelap yang bisa diketuk untuk menutup */}

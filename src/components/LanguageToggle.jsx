@@ -2,12 +2,42 @@ import { useLang } from '../i18n/useLang.js';
 
 const OPTIONS = [
     { code: 'id', label: 'ID', full: 'Bahasa Indonesia' },
-    { code: 'en', label: 'ENG', full: 'English' },
+    { code: 'en', label: 'EN', full: 'English' },
 ];
 
-/* Toggle ID | ENG. Dipakai di navbar desktop, drawer mobile, dan halaman CV. */
-export default function LanguageToggle({ className = '' }) {
+/* Toggle ID | EN. Dipakai di navbar desktop, drawer mobile, dan halaman CV. */
+export default function LanguageToggle({ className = '', variant = 'default' }) {
     const { lang, setLang, t } = useLang();
+
+    if (variant === 'pill') {
+        return (
+            <div
+                role="group"
+                aria-label={t.nav.language}
+                className={`inline-flex items-center rounded-full bg-night p-1 border border-night-line shadow-sm font-mono text-[11px] uppercase tracking-wider ${className}`}
+            >
+                {OPTIONS.map((option) => {
+                    const isActive = lang === option.code;
+
+                    return (
+                        <button
+                            key={option.code}
+                            type="button"
+                            onClick={() => setLang(option.code)}
+                            aria-pressed={isActive}
+                            title={option.full}
+                            className={`rounded-full px-3 py-1.5 transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${isActive
+                                ? 'bg-white text-neutral-900 font-bold shadow-sm'
+                                : 'text-night-muted hover:text-night-fg'
+                                }`}
+                        >
+                            {option.label}
+                        </button>
+                    );
+                })}
+            </div>
+        );
+    }
 
     return (
         <div

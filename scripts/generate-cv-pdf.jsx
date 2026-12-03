@@ -44,6 +44,15 @@ const LABELS = {
 // padanan ASCII; halaman /cv/ tetap memakai karakter aslinya.
 const clean = (text) => text.replace(/[\u2013\u2014]/g, '-').replace(/\u00b7/g, '/');
 
+// @react-pdf memakai waktu sekarang sebagai tanggal metadata bila tidak diisi,
+// sehingga setiap build menghasilkan byte PDF yang berbeda dan file yang
+// dilacak git selalu terlihat berubah. Tanggal diambil dari `data.updated`
+// (mis. "November 2026") agar output build identik selama isi CV tidak berubah.
+const pdfDate = (updated) => {
+    const date = new Date(updated);
+    return Number.isNaN(date.getTime()) ? undefined : date;
+};
+
 const C = {
     ink: '#171717',
     body: '#3a3a37',
@@ -157,6 +166,8 @@ function CvDocument({ data, lang }) {
             subject="Curriculum Vitae"
             creator="adprjshdq.vercel.app"
             language={lang}
+            creationDate={pdfDate(data.updated)}
+            modificationDate={pdfDate(data.updated)}
         >
             <Page size="A4" style={s.page} wrap>
                 <View style={s.kickerRow}>

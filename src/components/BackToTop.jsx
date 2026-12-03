@@ -63,7 +63,7 @@ export default function BackToTop() {
 
         // Pindahkan fokus ke logo di header supaya pengguna keyboard
         // tidak kehilangan posisi setelah tombol ini tersembunyi.
-        document.querySelector('header a[href="#"]')?.focus({ preventScroll: true });
+        document.querySelector('header a[href="/"]')?.focus({ preventScroll: true });
     };
 
     const shown = visible && !assistantOpen;

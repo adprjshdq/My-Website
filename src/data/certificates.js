@@ -1,13 +1,8 @@
 // Ganti data contoh ini dengan sertifikat milikmu.
 // Gambar di src/assets perlu di-import seperti di bawah agar ikut diproses Vite.
 import webdev from '../assets/projects/achieve-webdev.webp';
-import javascriptIntermediate from '../assets/projects/achieve-jsI.webp.webp';
-import pythonIntroduction from '../assets/projects/achieve-introductionpy.webp.webp';
 import typeScript from '../assets/projects/achieve-ts.webp.webp';
 import frontend from '../assets/projects/fe-angular.webp';
-import html from '../assets/projects/html-introduction.webp';
-import sqlintermediate from '../assets/projects/sql-intermediate.webp';
-import cssintroduction from '../assets/projects/introduction-css.webp';
 
 export const certificates = [
     {
