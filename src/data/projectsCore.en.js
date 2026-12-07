@@ -244,4 +244,140 @@ export const projectFactsEn = [
             'Admin: payment verification, destination CRUD, landing page CMS, and user management.',
         ],
     },
+    {
+        id: '07',
+        slug: 'garage-system',
+        title: 'MotoCare — Workshop Management System',
+        categoryKey: 'web-app',
+        category: 'Web Application',
+        year: '2026',
+        role: 'Fullstack Developer',
+        summary:
+            'A motorcycle workshop operations system: vehicle intake, work orders, mechanic assignments, a service catalog, and spare-part stock in one flow.',
+        tech: ['Laravel', 'Blade', 'Tailwind CSS', 'MySQL'],
+        imageAlt:
+            'Screenshot of the MotoCare dashboard: incoming services, active work orders, a seven-day revenue trend, and low-stock warnings.',
+        imageNote: null,
+        github: 'https://github.com/adprjshdq/garage-system.git',
+        live: null,
+        sections: [
+            {
+                label: 'Background',
+                body: 'Motorcycle workshops record vehicle intake, customer complaints, mechanic assignments, and spare-part usage in separate places. As a result, job status is hard to track, physical stock drifts from the records, and the owner has no daily operational summary. MotoCare unifies the flow from vehicle intake to completed work in a single system.',
+            },
+            {
+                label: 'What I did',
+                body: 'Built a Laravel 13 application with Blade and Tailwind CSS: an operations dashboard, vehicle intake, work orders with customer approval, mechanic assignments, a service catalog, customer and vehicle records, spare-part stock (categories, reservations, issuing, stocktakes), suppliers, and stock movements. Access is split across owner, cashier, service advisor, mechanic, and warehouse roles, with audit logging and demo data to try every flow.',
+            },
+            {
+                label: 'Challenges & solutions',
+                bullets: [
+                    'Two work orders could need the same part → stock reservation and issuing run inside a database transaction with lockForUpdate(), and every change is recorded as a stock movement so physical stock and records stay in sync.',
+                    'Work-order status must stay consistent across roles → status transitions and customer approvals are centralized in a service layer instead of being scattered across controllers.',
+                    'Work-order and reception numbers must not collide → sequences are generated per month from a counter row locked during generation.',
+                    'Each role needs different access → routes are grouped behind auth, active, and role middleware, and important actions are written to the audit log.',
+                ],
+            },
+        ],
+        features: [
+            'Vehicle intake & work orders',
+            'Customer approval & mechanic assignment',
+            'Spare-part stock: reservation, issuing, stocktake',
+            'Service catalog, customers & vehicles',
+            'Suppliers & stock movements',
+            'Dashboard trends & low-stock alerts',
+            'Five user roles & audit log',
+        ],
+    },
+    {
+        id: '08',
+        slug: 'cleanwave-laundry',
+        title: 'CleanWave — Online Laundry System',
+        categoryKey: 'web-app',
+        category: 'Web Application',
+        year: '2026',
+        role: 'Fullstack Developer',
+        summary:
+            'An end-to-end laundry system: order by weight or per item, track laundry status in real time, verify payments, apply coupons and loyalty points, and generate admin reports.',
+        tech: ['Laravel', 'Tailwind CSS', 'MySQL', 'JavaScript'],
+        imageAlt:
+            'Screenshot of the CleanWave landing page: the “Clean, fragrant, and neat clothes without leaving home” hero, an order-tracking form, and a laundry status card.',
+        imageNote: null,
+        github: 'https://github.com/adprjshdq/CleanWave-Laundry.git',
+        live: null,
+        sections: [
+            {
+                label: 'Background',
+                body: 'Laundry customers usually order by chat or in person, then have to ask about their laundry status themselves. Meanwhile, the owner records orders, payments, and stock in separate places, so daily summaries and billing are easy to miss. CleanWave brings ordering, tracking, payment, and outlet operations into one system.',
+            },
+            {
+                label: 'What I did',
+                body: 'Built an HTML, CSS, and JavaScript frontend for the landing page, price catalog, an order form with a real-time subtotal calculator, and an order-tracking page. On the backend, built a Laravel application with Blade and Tailwind CSS: customer and admin authentication, weight-based and per-item service orders, coupons, loyalty points, transfer-proof uploads, payment verification, an admin panel for orders, services, and reports, PDF invoices, Excel exports, and status notifications. The MySQL database is set up through migrations and demo-data seeders.',
+            },
+            {
+                label: 'Challenges & solutions',
+                bullets: [
+                    'The checkout preview total must match the stored total → item pricing, coupon discounts, delivery fees, and points are centralized in OrderService, and the order write is wrapped in a database transaction.',
+                    'Points and coupon quota could be lost when an order is cancelled → points are refunded and used_count is decremented only on the transition to cancelled, while points are granted once when the order is completed.',
+                    'Order and payment status must stay in sync → verifying a paid payment automatically moves a pending order to confirmed, and every status change sends a notification to the customer.',
+                    'Reports need per-service summaries → aggregation queries on order_items (order count, quantity, revenue) power the overview and Excel exports.',
+                ],
+            },
+        ],
+        features: [
+            'Online ordering & price calculator',
+            'Status tracking with a timeline',
+            'Discount coupons & loyalty points',
+            'Proof upload & payment verification',
+            'Admin panel for orders & services',
+            'Period reports & Excel export',
+            'PDF invoices & status notifications',
+        ],
+    },
+    {
+        id: '09',
+        slug: 'geoattend',
+        title: 'GeoAttend — Campus Attendance with QR & GPS',
+        categoryKey: 'web-app',
+        category: 'Web Application',
+        year: '2026',
+        role: 'Fullstack Developer',
+        summary:
+            'University attendance with 30-second dynamic QR codes, GPS geofence validation, a selfie as proof, and a complete academic admin panel.',
+        tech: ['Laravel', 'Tailwind CSS', 'MySQL', 'Leaflet', 'Chart.js'],
+        imageAlt:
+            'Screenshot of the GeoAttend lecturer QR screen: a dynamic QR code with a 30-second auto-refresh, a manual fallback code, the list of students who just checked in, and the geofence radius.',
+        imageNote: null,
+        github: 'https://github.com/adprjshdq/GeoAttend.git',
+        live: null,
+        sections: [
+            {
+                label: 'Background',
+                body: 'Signing a sheet or calling names makes class attendance easy to proxy and hard to prove. Lecturers also have to recap attendance manually at the end of the term, while the campus has no verifiable location or time data. GeoAttend combines dynamic QR codes, GPS geofencing, and selfies so every check-in has evidence that can be reviewed.',
+            },
+            {
+                label: 'What I did',
+                body: 'Built a Laravel 13 application with Blade and Tailwind CSS 4 for three roles: admin, lecturer, and student. Admins manage users, students, lecturers, courses, enrollments, schedules with coordinates and geofence radius, system settings, and the audit log. Lecturers open a session from a schedule, present a dynamic QR code, watch students check in in real time, correct statuses with a reason, and export CSV recaps. Students check in through a three-step wizard: scan the QR (or enter the manual code), validate their location, then take a selfie. Dashboards show attendance composition with Chart.js and a map with Leaflet.',
+            },
+            {
+                label: 'Challenges & solutions',
+                bullets: [
+                    'A QR code could be photographed and shared → the token rotates every 30 seconds, is stored as a SHA-256 hash, and only unexpired tokens are accepted; a six-character manual code is provided as a fallback.',
+                    'Proxy attendance and spoofed locations → all validation happens server-side: session status, time window, enrollment, duplicate attendance, Haversine distance to the class point, and the GPS accuracy limit from settings.',
+                    'Two attendance requests could arrive at once → a unique session–student constraint plus a database transaction keep each student recorded only once.',
+                    'Selfies are sensitive data → files are stored on a private disk and only reachable through a role-checked route.',
+                    'Lecturer corrections must be auditable → a reason is required, and the old and new status are written to the audit log.',
+                ],
+            },
+        ],
+        features: [
+            'Admin, lecturer & student dashboards',
+            'Academic master data & geofenced schedules',
+            'Class sessions & 30-second dynamic QR',
+            'Check-in wizard: QR, GPS, selfie',
+            'Haversine validation & GPS accuracy checks',
+            'Attendance corrections with audit log',
+            'CSV recaps & attendance charts',
+        ],
+    },
 ];
