@@ -56,7 +56,7 @@ export default function Contact() {
                 : 'text-night-muted';
 
     return (
-        <footer id="contact" className="bg-night text-night-fg pt-16 md:pt-24 pb-12 px-6 md:px-16 border-t border-night-line">
+        <footer id="contact" className="bg-night text-night-fg pt-16 md:pt-24 pb-24 md:pb-12 px-6 md:px-16 border-t border-night-line">
             <div className="max-w-7xl mx-auto mb-16">
                 {/* Header Centered (seragam dengan section lain) */}
                 <div data-reveal className="text-center max-w-2xl mx-auto mb-12 md:mb-14">

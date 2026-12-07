@@ -4,12 +4,12 @@ import Hero from './components/Hero';
 import MarqueeSkills from './components/MarqueeSkills';
 import About from './components/About';
 import Projects from './components/Projects';
-import VideoShowcase from './components/VideoShowcase';
 import Expertise from './components/Expertise';
 import Journey from './components/Journey';
 import Contact from './components/Contact';
 import CertificatesPage from './components/CertificatesPage';
 import BackToTop from './components/BackToTop';
+import MobileBottomNav from './components/MobileBottomNav';
 import Assistant from './components/Assistant';
 import Preloader from './components/Preloader';
 import MouseFollower from './components/MouseFollower';
@@ -79,7 +79,6 @@ function App() {
                             <MarqueeSkills />
                             <About />
                             <Projects />
-                            <VideoShowcase />
                             <Expertise />
                             <Journey />
                             <Contact />
@@ -87,6 +86,7 @@ function App() {
                         </>
                     )}
                     <Assistant />
+                    <MobileBottomNav />
                 </div>
                 <MouseFollower enabled={!loading} />
                 {loading && <Preloader onReveal={handleReveal} onComplete={handleComplete} />}

@@ -204,7 +204,7 @@ export default function Assistant() {
                 aria-controls="assistant-panel"
                 aria-label={t.assistant.launcherAria}
                 inert={launcherHidden}
-                className={`fixed bottom-6 right-6 z-50 inline-flex h-12 w-12 items-center justify-center gap-2 rounded-full bg-fg text-canvas shadow-lg ring-1 ring-canvas/25 transition-all duration-300 hover:bg-accent hover:text-accent-ink motion-reduce:transition-none sm:w-auto sm:px-4 md:bottom-8 md:right-8 ${FOCUS_RING} ${launcherHidden ? 'pointer-events-none translate-y-3 opacity-0' : 'translate-y-0 opacity-100'
+                className={`fixed bottom-24 right-4 z-50 inline-flex h-12 w-12 items-center justify-center gap-2 rounded-full bg-fg text-canvas shadow-lg ring-1 ring-canvas/25 transition-all duration-300 hover:bg-accent hover:text-accent-ink motion-reduce:transition-none sm:w-auto sm:px-4 md:bottom-8 md:right-8 ${FOCUS_RING} ${launcherHidden ? 'pointer-events-none translate-y-3 opacity-0' : 'translate-y-0 opacity-100'
                     }`}
             >
                 <svg
