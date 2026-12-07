@@ -90,7 +90,6 @@ export const projectFactsEn = [
         tech: ['React', 'Tailwind CSS', 'Vite'],
         imageAlt:
             'Screenshot of the Adipraja portfolio homepage with editorial typography and action buttons.',
-        featured: false,
         imageNote: null,
         github: 'https://github.com/adprjshdq/My-Website.git',
         live: 'https://adprjshdq.vercel.app/',

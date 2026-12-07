@@ -82,7 +82,6 @@ export const projectFacts = [
         summary: 'Website portofolio bergaya editorial minimalis yang Anda baca sekarang, lengkap dengan halaman studi kasus.',
         tech: ['React', 'Tailwind CSS', 'Vite'],
         imageAlt: 'Tangkapan layar beranda portofolio Adipraja dengan tipografi editorial dan tombol aksi.',
-        featured: false,
         imageNote: null,
         github: 'https://github.com/adprjshdq/My-Website.git',
         live: 'https://adprjshdq.vercel.app/',
