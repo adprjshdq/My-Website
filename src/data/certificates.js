@@ -3,8 +3,18 @@
 import webdev from '../assets/projects/achieve-webdev.webp';
 import typeScript from '../assets/projects/achieve-ts.webp.webp';
 import frontend from '../assets/projects/fe-angular.webp';
+import ccse from '../assets/projects/CCSE_Adipraja.webp';
 
 export const certificates = [
+    {
+        id: 'Intro to Software Engineering',
+        title: 'Intro to Software Engineering',
+        issuer: 'RevoU',
+        date: '2026',
+        image: ccse,
+        credentialUrl: '',
+        skills: ['Software Engineering'],
+    },
     {
         id: 'Web-development',
         title: 'Web-Development',
@@ -21,7 +31,7 @@ export const certificates = [
         date: '2026',
         image: frontend,
         credentialUrl: '',
-        skills: ['TypeScript'],
+        skills: ['TypeScript', 'Angular'],
     },
     {
         id: 'TypeScript for Beginners',
@@ -32,4 +42,6 @@ export const certificates = [
         credentialUrl: '',
         skills: ['TypeScript'],
     },
+
+
 ];
